@@ -59,12 +59,18 @@ BUKU {
   decimal tahun_terbit
   decimal stok
   string id_kategori FK
+  string id_rak_buku FK
 }
 
+RAK_BUKU {
+  string id_rak_buku PK
+  string kode_rak_buku
+  string id_kategori FK
+}
 
 KATEGORI {
   string id_kategori PK
-  string nama_kategori
+  string nama_kategori FK
 }
 
 
@@ -75,9 +81,9 @@ PETUGAS {
 
 PEMINJAMAN {
   string id_peminjaman PK
-  string id_anggota
-  string id_buku
-  string id_petugas
+  string id_anggota FK
+  string id_buku Fk
+  string id_petugas FK
 }
 
 ANGGOTA {
@@ -92,4 +98,9 @@ BUKU ||--o{ PEMINJAMAN : one_to_many
 ANGGOTA ||--o{ PEMINJAMAN : one_to_many
 
 PETUGAS ||--o{ PEMINJAMAN : one_to_many
+
+BUKU }o--|| RAK_BUKU : one_to_many
+
+RAK_BUKU }o--|| KATEGORI : one_to_many
+
 ```

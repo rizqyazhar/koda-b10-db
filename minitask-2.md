@@ -55,7 +55,7 @@ TRANSAKSI {
   string id_user
 }
 
-USER ||--|{ TRANSAKSI : one_to_many
-TRANSAKSI }|--|{ LAYANAN : many_to_many
+USER ||--|{ TRANSAKSI : melakukan
+TRANSAKSI }|--|{ LAYANAN : jenis
 
 ```

@@ -11,19 +11,17 @@ FROM total_harga_pembelian
 WHERE product = 'Keyboard' AND total_harga_perproduk > 30
 
 -- 2
-SELECT * FROM sales
-
 WITH frekuensi_produk_dibeli AS (
     SELECT product, COUNT(product) AS frekuensi_dibeli
     FROM sales
     GROUP BY product
-    HAVING COUNT(product) = 1
 )
 
 SELECT s.customer_id, s.product, f.frekuensi_dibeli
 FROM sales s
 JOIN frekuensi_produk_dibeli f 
 ON s.product = f.product
+WHERE f.frekuensi_dibeli = 1
 
 -- 3
 WITH total_penjualan AS (
